@@ -1,4 +1,4 @@
-﻿using LogisticsERP.API.Data;
+using LogisticsERP.API.Data;
 using LogisticsERP.API.DTOs.User;
 using LogisticsERP.API.enums;
 using LogisticsERP.API.Helpers;
@@ -31,7 +31,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<UserResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<UserResponseDto>>(ex);
             }
         }
 
@@ -45,7 +45,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<UserResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<UserResponseDto>(ex);
             }
         }
 
@@ -61,7 +61,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<UserResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<UserResponseDto>>(ex);
             }
         }
 
@@ -77,7 +77,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<UserResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<UserResponseDto>>(ex);
             }
         }
 
@@ -107,7 +107,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<UserResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<UserResponseDto>(ex);
             }
         }
 
@@ -129,7 +129,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<UserResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<UserResponseDto>(ex);
             }
         }
 
@@ -152,7 +152,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<UserResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<UserResponseDto>(ex);
             }
         }
 
@@ -169,7 +169,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<UserResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<UserResponseDto>(ex);
             }
         }
 
@@ -191,7 +191,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<UserResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<UserResponseDto>(ex);
             }
         }
 
@@ -211,7 +211,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<UserResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<UserResponseDto>(ex);
             }
         }
 
@@ -228,11 +228,11 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<bool>(ex);
             }
         }
 
-        // ── Helpers ─────────────────────────────────────────────
+        // â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         private static UserResponseDto MapOne(User user) => new()
         {
             UserId = user.UserId,

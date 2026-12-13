@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using LogisticsERP.API.Data;
 using LogisticsERP.API.DTOs.DutyLogs;
 using LogisticsERP.API.enums;
@@ -58,7 +58,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<DutyResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<DutyResponseDto>(ex);
             }
         }
 
@@ -93,7 +93,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception exp)
             {
-                return Fail<DutyResponseDto>(exp.InnerException?.Message ?? exp.Message);
+                return Fail<DutyResponseDto>(exp);
             }
         }
 
@@ -109,7 +109,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<DutyResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<DutyResponseDto>(ex);
             }
         }
 
@@ -123,7 +123,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<DutyResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<DutyResponseDto>>(ex);
             }
         }
 
@@ -141,7 +141,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<bool>(ex);
             }
         }
 
@@ -149,14 +149,15 @@ namespace LogisticsERP.API.Services
         {
             try
             {
-                var existingDriver = await _genericRepo.GetByIdAsync(driverId);
+                var existingDriver = await _driverRepo.GetByIdAsync(driverId);
                 if (existingDriver == null) return Fail<List<DutyResponseDto>>("driver not found");
-                var drivers = _mapper.Map<List<DutyResponseDto>>(existingDriver);
-                return Ok(drivers, $"{drivers.Count} duty record(s) found for driver.");
+                var duties = await _dutyRepo.GetByDriverAsync(driverId);
+                var result = _mapper.Map<List<DutyResponseDto>>(duties);
+                return Ok(result, $"{result.Count} duty record(s) found for driver.");
             }
             catch (Exception ex)
             {
-                return Fail<List<DutyResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<DutyResponseDto>>(ex);
             }
         }
 
@@ -172,7 +173,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<DutyResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<DutyResponseDto>>(ex);
             }
         }
 
@@ -188,7 +189,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<DutyResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<DutyResponseDto>>(ex);
             }
         }
 
@@ -203,6 +204,10 @@ namespace LogisticsERP.API.Services
                     return Fail<DutyResponseDto>("Duty already in progress.");
                 if (duty.Status == DutyStatus.Completed)
                     return Fail<DutyResponseDto>("Duty already in Completed.");
+                if (duty.Status == DutyStatus.Cancelled)
+                    return Fail<DutyResponseDto>("A cancelled duty cannot be started.");
+                if (duty.Status == DutyStatus.Approved)
+                    return Fail<DutyResponseDto>("An approved duty cannot be started.");
 
                 duty.Status = DutyStatus.InProgress;
                 duty.DateOut = DateTime.UtcNow;
@@ -214,7 +219,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<DutyResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<DutyResponseDto>(ex);
             }
         }
         public async Task<ApiResponse<DutyResponseDto>> EndDutyAsync(string dutyId, EndDutyDto dto)
@@ -229,15 +234,25 @@ namespace LogisticsERP.API.Services
                     return Fail<DutyResponseDto>("Duty already in Completed.");
                 if (duty.Status == DutyStatus.Pending)
                     return Fail<DutyResponseDto>("Duty not started yet.");
+                if (duty.Status == DutyStatus.Cancelled)
+                    return Fail<DutyResponseDto>("A cancelled duty cannot be ended.");
+                if (duty.Status == DutyStatus.Approved)
+                    return Fail<DutyResponseDto>("An approved duty cannot be ended.");
+                if (dto.DateIn < duty.DateOut)
+                    return Fail<DutyResponseDto>("'Date In' cannot be earlier than 'Date Out'.");
 
                 duty.Status = DutyStatus.Completed;
                 duty.DateIn = dto.DateIn;
                 duty.KillometerIn = dto.KillometerIn;
 
                 if (duty.KillometerOut.HasValue)
+                {
+                    if (dto.KillometerIn < duty.KillometerOut.Value)
+                        return Fail<DutyResponseDto>("'Killometer In' cannot be less than 'Killometer Out'.");
                     duty.TotalKm = dto.KillometerIn - duty.KillometerOut.Value;
+                }
 
-                duty.TotalHours = (decimal)(duty.DateOut - dto.DateIn).TotalHours;
+                duty.TotalHours = (decimal)(dto.DateIn - duty.DateOut).TotalHours;
 
                 if (dto.Remarks != null)
                     duty.Remarks = dto.Remarks;
@@ -249,7 +264,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<DutyResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<DutyResponseDto>(ex);
             }
         }
 
@@ -263,7 +278,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<DutyResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<DutyResponseDto>>(ex);
             }
         }
 
@@ -288,7 +303,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<DutyResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<DutyResponseDto>(ex);
             }
         }
 
@@ -305,7 +320,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<DutyResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<DutyResponseDto>>(ex);
             }
         }
 
@@ -323,6 +338,9 @@ namespace LogisticsERP.API.Services
                 if (duty.Status == DutyStatus.Cancelled)
                     return Fail<DutyResponseDto>("Duty is already cancelled.");
 
+                if (duty.Status == DutyStatus.Approved)
+                    return Fail<DutyResponseDto>("An approved duty cannot be cancelled.");
+
                 duty.Status = DutyStatus.Cancelled;
                 duty.CancellationReason = reason;
                 duty.CancelledAt = DateTime.UtcNow;
@@ -334,7 +352,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<DutyResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<DutyResponseDto>(ex);
             }
 
         }
@@ -343,9 +361,10 @@ namespace LogisticsERP.API.Services
         public async Task<byte[]> ExportDutyPdfAsync(
     string id)
         {
-            var reportData = await GetByIdAsync(id) ?? null;
-            if (reportData == null)
-                throw new Exception("Duty record not found.");
+            var reportData = await GetByIdAsync(id);
+            if (!reportData.Success || reportData.Data == null)
+                throw new InvalidOperationException("Duty record not found.");
+            var duty = reportData.Data;
             return Document.Create(container =>
             {
                 container.Page(page =>
@@ -365,14 +384,14 @@ namespace LogisticsERP.API.Services
                             ComposeHeader(
                                 c,
                                 "Duty Report",
-                                reportData.Data.DutyId));
+                                duty.DutyId));
 
                     page.Content()
                         .PaddingTop(15)
                         .Element(c =>
                             ComposeDutyReport(
                                 c,
-                                reportData?.Data));
+                                duty));
 
                     page.Footer()
                         .Element(ComposeFooter);
@@ -413,12 +432,12 @@ namespace LogisticsERP.API.Services
                         .Column(col =>
                         {
                             col.Item()
-                                .Text($"Generated: {DateTime.Now:dd MMM yyyy}")
+                                .Text($"Generated: {DateTime.UtcNow:dd MMM yyyy}")
                                 .FontSize(8)
                                 .FontColor(Colors.Grey.Medium);
 
                             col.Item()
-                                .Text($"Time: {DateTime.Now:hh:mm tt}")
+                                .Text($"Time: {DateTime.UtcNow:hh:mm tt}")
                                 .FontSize(8)
                                 .FontColor(Colors.Grey.Medium);
 
@@ -699,7 +718,7 @@ namespace LogisticsERP.API.Services
 
                             col.Item()
                                 .PaddingTop(4)
-                                .Text($"{duty.FromLocation}  →  {duty.ToLocation}")
+                                .Text($"{duty.FromLocation}  â†’  {duty.ToLocation}")
                                 .FontSize(15)
                                 .Bold()
                                 .FontColor(Colors.Grey.Darken4);
@@ -771,9 +790,9 @@ namespace LogisticsERP.API.Services
                     });
                     row.ConstantItem(150).AlignRight().Column(col =>
                     {
-                        col.Item().Text($"Generated: {DateTime.Now:dd MMM yyyy}")
+                        col.Item().Text($"Generated: {DateTime.UtcNow:dd MMM yyyy}")
                             .FontSize(8).FontColor(Colors.Grey.Medium);
-                        col.Item().Text($"Time: {DateTime.Now:hh:mm tt}")
+                        col.Item().Text($"Time: {DateTime.UtcNow:hh:mm tt}")
                             .FontSize(8).FontColor(Colors.Grey.Medium);
                     });
                 });

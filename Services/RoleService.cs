@@ -1,4 +1,4 @@
-﻿using LogisticsERP.API.Data;
+using LogisticsERP.API.Data;
 using LogisticsERP.API.DTOs.Roles;
 using LogisticsERP.API.Helpers;
 using LogisticsERP.API.interfaces;
@@ -32,7 +32,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<RoleResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<RoleResponseDto>>(ex);
             }
         }
 
@@ -54,7 +54,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<RoleResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<RoleResponseDto>(ex);
             }
         }
     }

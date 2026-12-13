@@ -1,4 +1,4 @@
-﻿using LogisticsERP.API.Data;
+using LogisticsERP.API.Data;
 using LogisticsERP.API.DTOs.Vehicle.LogisticsERP.API.DTOs.Reports;
 using LogisticsERP.API.enums;
 using LogisticsERP.API.Helpers;
@@ -50,11 +50,11 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<VehicleReportDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<VehicleReportDto>>(ex);
             }
         }
 
-        // ── FUEL REPORT ───────────────────────────────────────
+        // â”€â”€ FUEL REPORT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         public async Task<ApiResponse<List<FuelReportDto>>> GetFuelReportAsync(ReportFilterDto filter)
         {
             try
@@ -91,11 +91,11 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<FuelReportDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<FuelReportDto>>(ex);
             }
         }
 
-        // ── MAINTENANCE REPORT ────────────────────────────────
+        // â”€â”€ MAINTENANCE REPORT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         public async Task<ApiResponse<List<MaintenanceReportDto>>> GetMaintenanceReportAsync(ReportFilterDto filter)
         {
             try
@@ -130,11 +130,11 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<MaintenanceReportDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<MaintenanceReportDto>>(ex);
             }
         }
 
-        // ── EXPENSE REPORT ────────────────────────────────────
+        // â”€â”€ EXPENSE REPORT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         public async Task<ApiResponse<List<ExpenseReportDto>>> GetExpenseReportAsync(ReportFilterDto filter)
         {
             try
@@ -169,11 +169,11 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ExpenseReportDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ExpenseReportDto>>(ex);
             }
         }
 
-        // ── PDF: VEHICLE ──────────────────────────────────────
+        // â”€â”€ PDF: VEHICLE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         public async Task<byte[]> ExportVehicleReportPdfAsync()
         {
             var reportData = (await GetVehicleReportAsync()).Data ?? new();
@@ -223,7 +223,7 @@ namespace LogisticsERP.API.Services
             }).GeneratePdf();
         }
 
-        // ── PDF: FUEL ─────────────────────────────────────────
+        // â”€â”€ PDF: FUEL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         public async Task<byte[]> ExportFuelReportPdfAsync(ReportFilterDto filter)
         {
             var reportData = (await GetFuelReportAsync(filter)).Data ?? new();
@@ -271,7 +271,7 @@ namespace LogisticsERP.API.Services
             }).GeneratePdf();
         }
 
-        // ── PDF: MAINTENANCE ──────────────────────────────────
+        // â”€â”€ PDF: MAINTENANCE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         public async Task<byte[]> ExportMaintenanceReportPdfAsync(ReportFilterDto filter)
         {
             var reportData = (await GetMaintenanceReportAsync(filter)).Data ?? new();
@@ -317,7 +317,7 @@ namespace LogisticsERP.API.Services
             }).GeneratePdf();
         }
 
-        // ── PDF: EXPENSE ──────────────────────────────────────
+        // â”€â”€ PDF: EXPENSE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         public async Task<byte[]> ExportExpenseReportPdfAsync(ReportFilterDto filter)
         {
             var reportData = (await GetExpenseReportAsync(filter)).Data ?? new();
@@ -362,7 +362,7 @@ namespace LogisticsERP.API.Services
                 });
             }).GeneratePdf();
         }
-        // ── PDF: MONTHLY ROSTER ───────────────────────────────
+        // â”€â”€ PDF: MONTHLY ROSTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         public async Task<byte[]> ExportMonthlyRosterPdfAsync(int month, int year)
         {
             var rosters = await _context.DutyRosters
@@ -389,7 +389,7 @@ namespace LogisticsERP.API.Services
                     page.Margin(20);
                     page.DefaultTextStyle(x => x.FontSize(9));
 
-                    page.Header().Element(ComposeHeader($"Monthly Duty Roster — {monthName}"));
+                    page.Header().Element(ComposeHeader($"Monthly Duty Roster â€” {monthName}"));
 
                     page.Content().Column(col =>
                     {
@@ -479,7 +479,7 @@ namespace LogisticsERP.API.Services
             }).GeneratePdf();
         }
 
-        // ── PDF: DAILY ROSTER ─────────────────────────────────
+        // â”€â”€ PDF: DAILY ROSTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         public async Task<byte[]> ExportDailyRosterPdfAsync(DateTime date)
         {
             var entries = await _context.DutyRosterEntries
@@ -497,7 +497,7 @@ namespace LogisticsERP.API.Services
                     page.Margin(20);
                     page.DefaultTextStyle(x => x.FontSize(9));
 
-                    page.Header().Element(ComposeHeader($"Daily Duty Roster — {date:dddd, dd MMMM yyyy}"));
+                    page.Header().Element(ComposeHeader($"Daily Duty Roster â€” {date:dddd, dd MMMM yyyy}"));
 
                     page.Content().Column(col =>
                     {
@@ -611,7 +611,7 @@ namespace LogisticsERP.API.Services
                 });
             }).GeneratePdf();
         }
-        // ── PDF HELPERS ───────────────────────────────────────
+        // â”€â”€ PDF HELPERS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         private Action<IContainer> ComposeHeader(string title)
         {
             return container => container
@@ -629,9 +629,9 @@ namespace LogisticsERP.API.Services
                     });
                     row.ConstantItem(150).AlignRight().Column(col =>
                     {
-                        col.Item().Text($"Generated: {DateTime.Now:dd MMM yyyy}")
+                        col.Item().Text($"Generated: {DateTime.UtcNow:dd MMM yyyy}")
                             .FontSize(8).FontColor(Colors.Grey.Medium);
-                        col.Item().Text($"Time: {DateTime.Now:hh:mm tt}")
+                        col.Item().Text($"Time: {DateTime.UtcNow:hh:mm tt}")
                             .FontSize(8).FontColor(Colors.Grey.Medium);
                     });
                 });

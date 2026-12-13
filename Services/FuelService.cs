@@ -1,7 +1,8 @@
-﻿using AutoMapper;
+using AutoMapper;
 using CloudinaryDotNet.Actions;
 using LogisticsERP.API.Data;
 using LogisticsERP.API.DTOs.Fuel;
+using LogisticsERP.API.Helpers;
 using LogisticsERP.API.interfaces;
 using LogisticsERP.API.Models;
 using LogisticsERP.API.Repositories;
@@ -9,7 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LogisticsERP.API.Services
 {
-    public class FuelService : IFuelService
+    public class FuelService : ServiceBaseFunctions, IFuelService
     {
         private readonly IGenericRepo<FuelRecord> _genericRepo;
         private readonly IFuelRepo _fuelRepo;
@@ -17,15 +18,6 @@ namespace LogisticsERP.API.Services
         private readonly IGenericRepo<Driver> _genDrvRepo;
         private readonly IMapper _mapper;
         private readonly AppDbContext _appContext;
-
-        //helpers
-        private ApiResponse<T> Ok<T>(T data, string message) =>
-        new()
-        { Success = true, Message = message, Data = data };
-
-        private ApiResponse<T> Fail<T>(string message) =>
-        new()
-        { Success = false, Message = message, Data = default };
 
         public FuelService(
             IGenericRepo<FuelRecord> genericRepo,
@@ -68,7 +60,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<FuelResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<FuelResponseDto>(ex);
             }
         }
 
@@ -105,7 +97,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<FuelResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<FuelResponseDto>(ex);
             }
         }
 
@@ -121,7 +113,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<FuelResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<FuelResponseDto>(ex);
             }
         }
 
@@ -135,7 +127,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<bool>(ex);
             }
 
         }
@@ -150,7 +142,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<FuelResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<FuelResponseDto>>(ex);
             }
         }
 
@@ -167,7 +159,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<FuelResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<FuelResponseDto>>(ex);
             }
         }
 
@@ -181,7 +173,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<FuelResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<FuelResponseDto>>(ex);
             }
         }
         public async Task<ApiResponse<List<FuelResponseDto>>> GetByVehicleAsync(string vehicleId)
@@ -194,7 +186,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<FuelResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<FuelResponseDto>>(ex);
             }
         }
 
@@ -221,7 +213,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<FuelConsumptionReportDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<FuelConsumptionReportDto>(ex);
             }
         }
 
@@ -246,7 +238,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<FuelCostReportDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<FuelCostReportDto>(ex);
             }
         }
 
@@ -267,7 +259,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<FuelCostReportDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<FuelCostReportDto>(ex);
             }
         }
     }

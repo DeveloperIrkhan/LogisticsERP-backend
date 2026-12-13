@@ -7,7 +7,7 @@ namespace LogisticsERP.API.DTOs.Item
         public string ItemName { get; set; } = string.Empty;
         public ItemCategory ItemCategory { get; set; }
         public ItemUnit ItemUnit { get; set; }
-        public decimal? ReOrderLevel { get; set; }
+        public decimal? ReorderLevel { get; set; }
         public string? Description { get; set; }
         public decimal OpeningStock { get; set; } = 0;
     }
@@ -16,7 +16,7 @@ namespace LogisticsERP.API.DTOs.Item
         public string? ItemName { get; set; }
         public ItemCategory? ItemCategory { get; set; }
         public ItemUnit? ItemUnit { get; set; }
-        public decimal CurrentStock { get; set; }
+        public decimal? CurrentStock { get; set; }
         public decimal? ReorderLevel { get; set; }
         public string? Description { get; set; }
         public bool? IsActive { get; set; }

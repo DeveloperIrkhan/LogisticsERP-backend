@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using LogisticsERP.API.Data;
 using LogisticsERP.API.DTOs.Item;
 using LogisticsERP.API.enums;
@@ -35,8 +35,8 @@ namespace LogisticsERP.API.Services
             {
                 if (dto == null)
                     return Fail<ItemSaleResponseDto>("please provide field(s) data!");
-                if (dto.Quantity < 0)
-                    return Fail<ItemSaleResponseDto>("Quantity must be greater then 0");
+                if (dto.Quantity <= 0)
+                    return Fail<ItemSaleResponseDto>("Quantity must be greater than 0");
 
                 var item = await _context.Items.FindAsync(dto.ItemId);
                 if (item == null)
@@ -59,7 +59,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ItemSaleResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ItemSaleResponseDto>(ex);
             }
         }
 
@@ -72,9 +72,14 @@ namespace LogisticsERP.API.Services
                 if (sale is null)
                     return Fail<ItemSaleResponseDto>("Sale Record not found.");
 
-                if (dto.Quantity.HasValue || dto.UnitPrice.HasValue
+                if ((dto.Quantity.HasValue || dto.UnitPrice.HasValue)
                     && sale.Status != ItemTransactionStatus.Pending)
                     return Fail<ItemSaleResponseDto>("Quantity/Price can be Edit only if sale is pending.");
+
+                if (dto.Quantity.HasValue && dto.Quantity.Value <= 0)
+                    return Fail<ItemSaleResponseDto>("Quantity must be greater than 0.");
+                if (dto.UnitPrice.HasValue && dto.UnitPrice.Value < 0)
+                    return Fail<ItemSaleResponseDto>("Unit price cannot be negative.");
 
                 if (dto.Quantity.HasValue) sale.Quantity = dto.Quantity.Value;
                 if (dto.UnitPrice.HasValue) sale.UnitPrice = dto.UnitPrice.Value;
@@ -86,8 +91,8 @@ namespace LogisticsERP.API.Services
                 if (dto.PaymentMode.HasValue) sale.PaymentMode = dto.PaymentMode.Value;
                 if (dto.VehicleId != null) sale.VehicleId = dto.VehicleId;
                 if (dto.Notes != null) sale.Notes = dto.Notes;
-                if (dto.ApprovedBy != null) sale.ApprovedBy = dto.ApprovedBy;
-                if (dto.Status.HasValue) sale.Status = dto.Status.Value;
+                // Status and approver are intentionally not editable here; they are
+                // controlled exclusively through the approve / reject / mark-paid endpoints.
 
                 await _genericRepo.Update(sale);
                 await _context.SaveChangesAsync();
@@ -98,7 +103,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ItemSaleResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ItemSaleResponseDto>(ex);
             }
         }
 
@@ -115,7 +120,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ItemSaleResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ItemSaleResponseDto>(ex);
             }
         }
 
@@ -133,7 +138,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ItemSaleResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ItemSaleResponseDto>>(ex);
             }
         }
         public async Task<ApiResponse<bool>> DeleteAsync(string id)
@@ -158,7 +163,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<bool>(ex);
             }
         }
 
@@ -172,7 +177,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ItemSaleResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ItemSaleResponseDto>>(ex);
             }
         }
 
@@ -186,6 +191,8 @@ namespace LogisticsERP.API.Services
 
                 if (sale.Status is ItemTransactionStatus.Approved || sale.Status is ItemTransactionStatus.Paid)
                     return Fail<ItemSaleResponseDto>("sale is already approved.");
+                if (sale.Status is ItemTransactionStatus.Rejected)
+                    return Fail<ItemSaleResponseDto>("A rejected sale cannot be approved.");
 
 
                 var item = await _context.Items.FindAsync(sale.ItemId);
@@ -200,12 +207,13 @@ namespace LogisticsERP.API.Services
                 sale.ApprovedBy = approvedBy;
                 item.CurrentStock -= sale.Quantity;
                 await _genericRepo.Update(sale);
+                await _context.SaveChangesAsync();
                 var result = await LoadResponseAsync(id);
                 return Ok(result!, "Sale approved and stock updated successfully");
             }
             catch (Exception ex)
             {
-                return Fail<ItemSaleResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ItemSaleResponseDto>(ex);
             }
         }
 
@@ -219,7 +227,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ItemSaleResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ItemSaleResponseDto>>(ex);
             }
         }
 
@@ -233,7 +241,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ItemSaleResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ItemSaleResponseDto>>(ex);
             }
         }
 
@@ -250,7 +258,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ItemSaleResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ItemSaleResponseDto>>(ex);
             }
         }
 
@@ -284,7 +292,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ItemSaleResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ItemSaleResponseDto>(ex);
             }
         }
         public async Task<ApiResponse<ItemSaleMonthlyReportDto>> GetMonthlyReportAsync(int year, int month)
@@ -308,7 +316,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ItemSaleMonthlyReportDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ItemSaleMonthlyReportDto>(ex);
             }
         }
 
@@ -336,7 +344,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ItemSaleResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ItemSaleResponseDto>(ex);
             }
         }
 

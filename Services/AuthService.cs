@@ -1,4 +1,4 @@
-﻿using CloudinaryDotNet;
+using CloudinaryDotNet;
 using LogisticsERP.API.Data;
 using LogisticsERP.API.DTOs.Auth;
 using LogisticsERP.API.enums;
@@ -44,7 +44,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<UserAuthDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<UserAuthDto>(ex);
             }
         }
         public async Task<ApiResponse<UserAuthDto>> RegisterWithRoleAsync(RegisterDto dto, string roleName, bool mustChangePassword, string? avatarUrl = null)
@@ -59,7 +59,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<UserAuthDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<UserAuthDto>(ex);
             }
         }
 
@@ -91,7 +91,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<AuthResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<AuthResponseDto>(ex);
             }
 
         }
@@ -118,7 +118,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<AuthResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<AuthResponseDto>(ex);
             }
         }
         public async Task<ApiResponse<bool>> ChangePasswordAsync(string userId, ChangePasswordDto dto)
@@ -133,13 +133,21 @@ namespace LogisticsERP.API.Services
                     return Fail<bool>("Current password is incorrect.");
 
                 user.Password = BCrypt.Net.BCrypt.HashPassword(dto.NewPassword);
+                user.MustChangePassword = false;
+
+                // Revoke all active refresh tokens so any other session must sign in again.
+                var activeRefreshTokens = await _context.RefreshTokens
+                    .Where(rt => rt.UserId == userId && rt.RevokedAt == null)
+                    .ToListAsync();
+                foreach (var rt in activeRefreshTokens) rt.RevokedAt = DateTime.UtcNow;
+
                 await _context.SaveChangesAsync();
 
                 return Ok(true, "Password changed successfully.");
             }
             catch (Exception ex)
             {
-                return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<bool>(ex);
             }
 
         }
@@ -169,7 +177,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<bool>(ex);
             }
 
         }
@@ -192,13 +200,13 @@ namespace LogisticsERP.API.Services
                 await _context.SaveChangesAsync();
 
                 var frontendBaseUrl = _config["FrontendSettings:BaseUrl"]?.TrimEnd('/') ?? "http://localhost:3000";
-                var resetLink = $"{frontendBaseUrl}/reset-password?token={token}";
+                var resetLink = $"{frontendBaseUrl}/auth/reset-password?token={token}";
                 await _emailService.SendPasswordResetEmailAsync(existingUser.Email, existingUser.FullName, resetLink);
                 return Ok(true, genericMessage);
             }
             catch (Exception ex)
             {
-                return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<bool>(ex);
             }
 
         }
@@ -217,7 +225,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<bool>(ex);
             }
 
         }
@@ -252,6 +260,7 @@ namespace LogisticsERP.API.Services
                     RoleId = user.RoleId,
                     RoleName = user.Role?.RoleName ?? string.Empty,
                     ProfilePictureUrl = user.ProfilePictureUrl,
+                    MustChangePassword = user.MustChangePassword,
                 }
             };
 
@@ -297,6 +306,7 @@ namespace LogisticsERP.API.Services
                 ProfilePictureUrl = user.ProfilePictureUrl,
                 RoleId = role.RoleId,
                 RoleName = role.RoleName,
+                MustChangePassword = user.MustChangePassword,
             };
 
             return Ok(result, "Account created successfully.");

@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using CloudinaryDotNet.Actions;
 using LogisticsERP.API.Data;
 using LogisticsERP.API.DTOs.Auth;
@@ -8,6 +8,7 @@ using LogisticsERP.API.Helpers;
 using LogisticsERP.API.interfaces;
 using LogisticsERP.API.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Cryptography;
 
 namespace LogisticsERP.API.Services
 {
@@ -52,25 +53,26 @@ namespace LogisticsERP.API.Services
             {
 
                 //creating driver login as well
+                var temporaryPassword = GenerateTemporaryPassword();
                 var registerDto = new RegisterDto
                 {
                     Email = dto.Email,
                     Username = dto.Email,
                     Fullname = dto.FullName,
                     PhoneNumber = dto.MobileNumber,
-                    Password = "Driver@123",
+                    Password = temporaryPassword,
                 };
 
                 var userResult = await _authService.RegisterWithRoleAsync(
             registerDto, RoleNames.Driver, mustChangePassword: true, avatarUrl: PhotoUrl);
-                if (!userResult.Success)
+                if (!userResult.Success || userResult.Data == null)
                 {
                     await transaction.RollbackAsync();
                     return Fail<DriverResponseDto>($"Could not create driver login: {userResult.Message}");
                 }
 
                 await _emailService.SendDriverPasswordLink(registerDto.Email, "Account Registeration!",
-                    $"your account created successfully and your {registerDto.Password} your password for login, please login and change your password Immedieatly!", registerDto);
+                    $"Your account has been created successfully. Your temporary password is: {temporaryPassword} Please log in and change it immediately.", registerDto);
                 var driver = _mapper.Map<Driver>(dto);
                 driver.PhotoUrl = PhotoUrl;
                 driver.LicenseUrl = LicenseUrl;
@@ -81,12 +83,12 @@ namespace LogisticsERP.API.Services
 
                 await transaction.CommitAsync();
                 return Ok(_mapper.Map<DriverResponseDto>(driver),
-                    "Driver created successfully. Login: email as username, default password Driver@123 (must be changed on first login).");
+                    "Driver created successfully. Login details were emailed to the driver; they must change the temporary password on first login.");
             }
             catch (Exception ex)
             {
                 await transaction.RollbackAsync();
-                return Fail<DriverResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<DriverResponseDto>(ex);
             }
         }
 
@@ -119,7 +121,7 @@ namespace LogisticsERP.API.Services
             catch (Exception ex)
             {
                 await transaction.RollbackAsync();
-                return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<bool>(ex);
             }
         }
 
@@ -133,7 +135,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<IEnumerable<DriverResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<IEnumerable<DriverResponseDto>>(ex);
             }
 
         }
@@ -144,11 +146,13 @@ namespace LogisticsERP.API.Services
             {
 
                 var driver = await _driverGenRepo.GetByIdAsync(id);
+                if (driver == null)
+                    return Fail<DriverResponseDto>("driver not found");
                 return Ok(_mapper.Map<DriverResponseDto>(driver), "driver found successfully");
             }
             catch (Exception ex)
             {
-                return Fail<DriverResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<DriverResponseDto>(ex);
             }
         }
 
@@ -164,12 +168,22 @@ namespace LogisticsERP.API.Services
                     return Fail<DriverResponseDto>("driver not found");
                 // Only update fields that are passed
                 if (dto.FullName != null) existingDriver.FullName = dto.FullName;
-                if (dto.CNIC != null) existingDriver.CNIC = dto.CNIC;
-                if (dto.CnicExpiry != null) existingDriver.CnicExpiry = dto.CnicExpiry;
+                if (dto.CNIC != null && dto.CNIC != existingDriver.CNIC)
+                {
+                    if (await _driverRepo.IsCNICDuplicateAsync(dto.CNIC))
+                        return Fail<DriverResponseDto>("A driver with this CNIC already exists.");
+                    existingDriver.CNIC = dto.CNIC;
+                }
+                if (dto.CnicExpiry.HasValue) existingDriver.CnicExpiry = dto.CnicExpiry.Value;
                 if (dto.MobileNumber != null) existingDriver.MobileNumber = dto.MobileNumber;
                 if (dto.Email != null) existingDriver.Email = dto.Email;
                 if (dto.Address != null) existingDriver.Address = dto.Address;
-                if (dto.LicenseNumber != null) existingDriver.LicenseNumber = dto.LicenseNumber;
+                if (dto.LicenseNumber != null && dto.LicenseNumber != existingDriver.LicenseNumber)
+                {
+                    if (await _driverRepo.IsLicenseDuplicateAsync(dto.LicenseNumber))
+                        return Fail<DriverResponseDto>("A driver with this license number already exists.");
+                    existingDriver.LicenseNumber = dto.LicenseNumber;
+                }
                 if (dto.LicenseExpiry.HasValue) existingDriver.LicenseExpiry = dto.LicenseExpiry.Value;
                 if (dto.TypeOfLicence != null) existingDriver.typeOfLicence = dto.TypeOfLicence;
                 if (dto.DateOfJoining.HasValue) existingDriver.DateOfJoining = dto.DateOfJoining.Value;
@@ -189,7 +203,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<DriverResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<DriverResponseDto>(ex);
             }
         }
 
@@ -220,7 +234,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<DriverResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<DriverResponseDto>(ex);
             }
 
         }
@@ -241,7 +255,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<DriverResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<DriverResponseDto>(ex);
             }
 
         }
@@ -258,7 +272,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<DriverResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<DriverResponseDto>>(ex);
             }
 
         }
@@ -277,7 +291,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<DriverResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<DriverResponseDto>>(ex);
             }
         }
 
@@ -301,7 +315,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<bool>(ex);
             }
         }
         public async Task<ApiResponse<List<DriverResponseDto>>> GetAvailableDriversAsync()
@@ -314,7 +328,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<DriverResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<DriverResponseDto>>(ex);
             }
         }
 
@@ -328,7 +342,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<DriverResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<DriverResponseDto>>(ex);
             }
         }
 
@@ -365,7 +379,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<DriverDutyStatsDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<DriverDutyStatsDto>(ex);
             }
         }
 
@@ -384,7 +398,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<bool>(ex);
             }
         }
         #endregion
@@ -407,7 +421,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<DriverResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<DriverResponseDto>>(ex);
             }
         }
         public async Task<ApiResponse<List<DriverResponseDto>>> GetExpiringCnicAsync(int days)
@@ -427,10 +441,16 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<DriverResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<DriverResponseDto>>(ex);
             }
         }
 
         #endregion
+
+        private static string GenerateTemporaryPassword()
+        {
+            const string alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
+            return "Prcs@" + RandomNumberGenerator.GetString(alphabet, 10);
+        }
     }
 }

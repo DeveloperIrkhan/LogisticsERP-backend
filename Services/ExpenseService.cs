@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using LogisticsERP.API.Data;
 using LogisticsERP.API.DTOs.Expense;
 using LogisticsERP.API.enums;
@@ -43,7 +43,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ExpenseResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ExpenseResponseDto>(ex);
             }
         }
 
@@ -72,7 +72,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ExpenseResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ExpenseResponseDto>(ex);
             }
         }
 
@@ -88,7 +88,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ExpenseResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ExpenseResponseDto>(ex);
             }
         }
 
@@ -102,7 +102,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ExpenseResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ExpenseResponseDto>>(ex);
             }
         }
 
@@ -120,7 +120,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<bool>(ex);
             }
         }
 
@@ -134,7 +134,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ExpenseResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ExpenseResponseDto>>(ex);
             }
         }
 
@@ -148,7 +148,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ExpenseResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ExpenseResponseDto>>(ex);
             }
         }
 
@@ -162,7 +162,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ExpenseResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ExpenseResponseDto>>(ex);
             }
         }
 
@@ -176,7 +176,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ExpenseResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ExpenseResponseDto>>(ex);
             }
         }
 
@@ -193,7 +193,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ExpenseResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ExpenseResponseDto>>(ex);
             }
         }
 
@@ -218,7 +218,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ExpenseResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ExpenseResponseDto>(ex);
             }
         }
 
@@ -243,7 +243,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ExpenseResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ExpenseResponseDto>(ex);
             }
         }
 
@@ -271,11 +271,11 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ExpenseMonthlyReportDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ExpenseMonthlyReportDto>(ex);
             }
         }
 
-        // ── CATEGORY REPORT ───────────────────────────────────
+        // â”€â”€ CATEGORY REPORT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         public async Task<ApiResponse<List<ExpenseCategoryReportDto>>> GetCategoryReportAsync(int year, int month)
         {
             try
@@ -296,7 +296,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ExpenseCategoryReportDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ExpenseCategoryReportDto>>(ex);
             }
         }
 
@@ -325,7 +325,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ExpenseMonthlyReportDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ExpenseMonthlyReportDto>(ex);
             }
         }
     }

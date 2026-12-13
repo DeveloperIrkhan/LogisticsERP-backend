@@ -1,7 +1,8 @@
-﻿using LogisticsERP.API.DTOs.DutyLogs;
+using LogisticsERP.API.DTOs.DutyLogs;
 using LogisticsERP.API.enums;
 using LogisticsERP.API.interfaces;
 using Microsoft.AspNetCore.Http;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LogisticsERP.API.Controllers
@@ -104,9 +105,10 @@ namespace LogisticsERP.API.Controllers
         }
 
         [HttpPut("approve-duty/{id}")]
-        public async Task<IActionResult> ApproveDuty([FromRoute] string id, [FromQuery] string approvedBy)
+        public async Task<IActionResult> ApproveDuty([FromRoute] string id)
         {
-            if (string.IsNullOrEmpty(approvedBy)) return BadRequest("ApprovedBy is required.");
+            var approvedBy = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrWhiteSpace(approvedBy)) return Unauthorized("Invalid session.");
             var result = await _service.ApproveDutyAsync(id, approvedBy);
             return result.Success ? Ok(result) : BadRequest(result);
         }
@@ -124,7 +126,7 @@ namespace LogisticsERP.API.Controllers
         public async Task<IActionResult> ExportDutyPdf([FromRoute] string id) 
         {
             var pdf = await _service.ExportDutyPdfAsync(id);
-            return File(pdf, "application/pdf", $"DutyReport_{DateTime.Now:yyyyMMdd}.pdf");
+            return File(pdf, "application/pdf", $"DutyReport_{DateTime.UtcNow:yyyyMMdd}.pdf");
         }
     }
 }

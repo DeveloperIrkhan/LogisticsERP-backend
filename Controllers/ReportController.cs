@@ -1,4 +1,4 @@
-﻿using LogisticsERP.API.DTOs.Vehicle.LogisticsERP.API.DTOs.Reports;
+using LogisticsERP.API.DTOs.Vehicle.LogisticsERP.API.DTOs.Reports;
 using LogisticsERP.API.interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -48,28 +48,28 @@ namespace LogisticsERP.API.Controllers
         public async Task<IActionResult> ExportVehiclePdf()
         {
             var pdf = await _service.ExportVehicleReportPdfAsync();
-            return File(pdf, "application/pdf", $"VehicleReport_{DateTime.Now:yyyyMMdd}.pdf");
+            return File(pdf, "application/pdf", $"VehicleReport_{DateTime.UtcNow:yyyyMMdd}.pdf");
         }
 
         [HttpGet("export/fuel-pdf")]
         public async Task<IActionResult> ExportFuelPdf([FromQuery] ReportFilterDto filter)
         {
             var pdf = await _service.ExportFuelReportPdfAsync(filter);
-            return File(pdf, "application/pdf", $"FuelReport_{DateTime.Now:yyyyMMdd}.pdf");
+            return File(pdf, "application/pdf", $"FuelReport_{DateTime.UtcNow:yyyyMMdd}.pdf");
         }
 
         [HttpGet("export/maintenance-pdf")]
         public async Task<IActionResult> ExportMaintenancePdf([FromQuery] ReportFilterDto filter)
         {
             var pdf = await _service.ExportMaintenanceReportPdfAsync(filter);
-            return File(pdf, "application/pdf", $"MaintenanceReport_{DateTime.Now:yyyyMMdd}.pdf");
+            return File(pdf, "application/pdf", $"MaintenanceReport_{DateTime.UtcNow:yyyyMMdd}.pdf");
         }
 
         [HttpGet("export/expense-pdf")]
         public async Task<IActionResult> ExportExpensePdf([FromQuery] ReportFilterDto filter)
         {
             var pdf = await _service.ExportExpenseReportPdfAsync(filter);
-            return File(pdf, "application/pdf", $"ExpenseReport_{DateTime.Now:yyyyMMdd}.pdf");
+            return File(pdf, "application/pdf", $"ExpenseReport_{DateTime.UtcNow:yyyyMMdd}.pdf");
         }
 
         [HttpGet("export/monthly-roster-pdf")]

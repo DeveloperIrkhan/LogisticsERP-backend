@@ -4,11 +4,13 @@ namespace LogisticsERP.API.DTOs.Auth
 {
     public class RegisterDto
     {
+        [Required, MinLength(3)]
         public string Username { get; set; } = string.Empty;
         [Required, EmailAddress] 
         public string Email { get; set; } = string.Empty;
-        [Required, MinLength(6)] 
+        [Required, MinLength(3)] 
         public string Fullname { get; set; } = string.Empty;
+        [Required, MinLength(6)]
         public string Password { get; set; } = string.Empty;
         public string PhoneNumber { get; set; } = string.Empty;
         public IFormFile? Avator { get; set; } 
@@ -35,6 +37,7 @@ namespace LogisticsERP.API.DTOs.Auth
         public string RoleId { get; set; } = string.Empty;
         public string RoleName { get; set; } = string.Empty;
         public string? ProfilePictureUrl { get; set; }
+        public bool MustChangePassword { get; set; }
     }
     public class RefreshTokenRequestDto
     {

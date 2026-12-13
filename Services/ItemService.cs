@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using LogisticsERP.API.Data;
 using LogisticsERP.API.DTOs.Item;
 using LogisticsERP.API.enums;
@@ -52,7 +52,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ItemResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ItemResponseDto>(ex);
             }
         }
 
@@ -70,7 +70,12 @@ namespace LogisticsERP.API.Services
                 if (dto.ReorderLevel.HasValue) item.ReorderLevel = dto.ReorderLevel.Value;
                 if (dto.Description != null) item.Description = dto.Description;
                 if (dto.IsActive.HasValue) item.IsActive = dto.IsActive.Value;
-                if (dto.CurrentStock != 0) item.CurrentStock = dto.CurrentStock;
+                if (dto.CurrentStock.HasValue)
+                {
+                    if (dto.CurrentStock.Value < 0)
+                        return Fail<ItemResponseDto>("Current stock cannot be negative.");
+                    item.CurrentStock = dto.CurrentStock.Value;
+                }
                 await _genericRepo.Update(item);
                 await _context.SaveChangesAsync();
 
@@ -78,7 +83,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ItemResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ItemResponseDto>(ex);
             }
 
         }
@@ -95,7 +100,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ItemResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ItemResponseDto>(ex);
             }
 
         }
@@ -110,7 +115,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ItemResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ItemResponseDto>>(ex);
             }
         }
 
@@ -134,7 +139,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<bool>(ex);
             }
 
         }
@@ -149,7 +154,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ItemResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ItemResponseDto>>(ex);
             }
 
         }
@@ -164,7 +169,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ItemResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ItemResponseDto>>(ex);
             }
 
         }
@@ -179,7 +184,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ItemResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ItemResponseDto>>(ex);
             }
 
         }
@@ -216,7 +221,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ItemStockReportDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ItemStockReportDto>>(ex);
             }
 
         }

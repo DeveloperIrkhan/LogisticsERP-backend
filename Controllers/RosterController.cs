@@ -1,6 +1,7 @@
-﻿using LogisticsERP.API.DTOs.Roster;
+using LogisticsERP.API.DTOs.Roster;
 using LogisticsERP.API.interfaces;
 using Microsoft.AspNetCore.Http;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LogisticsERP.API.Controllers
@@ -61,9 +62,10 @@ namespace LogisticsERP.API.Controllers
         }
 
         [HttpPut("approve-roster/{id}")]
-        public async Task<IActionResult> ApproveRoster([FromRoute] string id, [FromQuery] string approvedBy)
+        public async Task<IActionResult> ApproveRoster([FromRoute] string id)
         {
-            if (string.IsNullOrEmpty(approvedBy)) return BadRequest("ApprovedBy is required.");
+            var approvedBy = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrWhiteSpace(approvedBy)) return Unauthorized("Invalid session.");
             var result = await _service.ApproveRosterAsync(id, approvedBy);
             return result.Success ? Ok(result) : BadRequest(result);
         }

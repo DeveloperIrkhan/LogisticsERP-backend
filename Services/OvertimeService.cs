@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using LogisticsERP.API.Data;
 using LogisticsERP.API.DTOs.Overtime;
 using LogisticsERP.API.enums;
@@ -55,7 +55,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<OvertimeResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<OvertimeResponseDto>(ex);
             }
         }
 
@@ -86,7 +86,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<OvertimeResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<OvertimeResponseDto>(ex);
             }
         }
 
@@ -104,7 +104,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<bool>(ex);
             }
         }
 
@@ -118,7 +118,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<OvertimeResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<OvertimeResponseDto>>(ex);
             }
         }
 
@@ -135,7 +135,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<OvertimeResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<OvertimeResponseDto>>(ex);
             }
         }
 
@@ -149,7 +149,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<OvertimeResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<OvertimeResponseDto>>(ex);
             }
         }
 
@@ -163,7 +163,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<OvertimeResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<OvertimeResponseDto>>(ex);
             }
         }
 
@@ -179,7 +179,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<OvertimeResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<OvertimeResponseDto>(ex);
             }
         }
 
@@ -193,7 +193,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<OvertimeResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<OvertimeResponseDto>>(ex);
             }
         }
 
@@ -224,7 +224,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<OvertimeReportDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<OvertimeReportDto>(ex);
             }
         }
 
@@ -252,7 +252,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<OvertimeReportDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<OvertimeReportDto>(ex);
             }
         }
 
@@ -277,7 +277,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<OvertimeResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<OvertimeResponseDto>(ex);
             }
         }
 
@@ -307,7 +307,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<OvertimeResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<OvertimeResponseDto>(ex);
             }
         }
     }

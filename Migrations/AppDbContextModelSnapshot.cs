@@ -36,7 +36,7 @@ namespace LogisticsERP.API.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime>("CnicExpiry")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -112,7 +112,7 @@ namespace LogisticsERP.API.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("DateIn")
+                    b.Property<DateTime?>("DateIn")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime>("DateOut")
@@ -192,7 +192,7 @@ namespace LogisticsERP.API.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("CreatedBy")
                         .HasColumnType("text");
@@ -225,7 +225,7 @@ namespace LogisticsERP.API.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Donor")
                         .HasColumnType("text");
@@ -235,7 +235,7 @@ namespace LogisticsERP.API.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime>("DutyDate")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("DutyLogId")
                         .HasColumnType("text");
@@ -306,14 +306,14 @@ namespace LogisticsERP.API.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("ExpenseCategory")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<DateTime>("ExpenseDate")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("ExpenseName")
                         .IsRequired()
@@ -868,16 +868,16 @@ namespace LogisticsERP.API.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime>("FitnessExpiry")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime>("InsuranceExpiry")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime>("InsuranceFrom")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime>("InsuranceTo")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("InsuredBy")
                         .IsRequired()
@@ -895,10 +895,10 @@ namespace LogisticsERP.API.Migrations
                         .HasColumnType("numeric");
 
                     b.Property<DateTime>("RegistrationDate")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime>("RegistrationExpiry")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Status")
                         .IsRequired()
@@ -934,7 +934,7 @@ namespace LogisticsERP.API.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime>("UploadedAt")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("VehicleId")
                         .IsRequired()

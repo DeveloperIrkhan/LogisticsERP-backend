@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using CloudinaryDotNet.Actions;
 using LogisticsERP.API.Data;
 using LogisticsERP.API.DTOs.Drivers;
@@ -35,7 +35,7 @@ namespace LogisticsERP.API.Services
             }
             catch(Exception ex)
             {
-                return Fail<List<VehicleResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<VehicleResponseDto>>(ex);
             }
         }
 
@@ -54,7 +54,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<VehicleResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<VehicleResponseDto>(ex);
             }
         }
 
@@ -72,7 +72,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<bool>(ex);
             }
         }
 
@@ -87,7 +87,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<IEnumerable<VehicleResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<IEnumerable<VehicleResponseDto>>(ex);
             }
         }
 
@@ -105,7 +105,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<VehicleResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<VehicleResponseDto>>(ex);
             }
 
         }
@@ -122,7 +122,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<VehicleResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<VehicleResponseDto>>(ex);
             }
         }
         public async Task<ApiResponse<List<VehicleResponseDto>>> GetInsuranceExpiryVehicles(int days)
@@ -138,7 +138,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<VehicleResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<VehicleResponseDto>>(ex);
             }
         }
 
@@ -153,7 +153,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<VehicleResponseDto> (ex.InnerException?.Message ?? ex.Message);
+                return Fail<VehicleResponseDto> (ex);
             }
         }
 
@@ -174,7 +174,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<VehicleResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<VehicleResponseDto>(ex);
             }
         }
 
@@ -190,7 +190,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<VehicleResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<VehicleResponseDto>(ex);
             }
         }
 
@@ -206,7 +206,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<VehicleResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<VehicleResponseDto>>(ex);
             }
         }
 
@@ -222,7 +222,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<VehicleResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<VehicleResponseDto>>(ex);
             }
         }
 
@@ -243,7 +243,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<VehicleResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<VehicleResponseDto>(ex);
             }
         }
 
@@ -261,7 +261,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<VehicleResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<VehicleResponseDto>(ex);
             }
         }
 
@@ -277,7 +277,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<IEnumerable<VehicleResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<IEnumerable<VehicleResponseDto>>(ex);
             }
         }
 

@@ -5,12 +5,15 @@ using LogisticsERP.API.Models;
 using LogisticsERP.API.Repositories;
 using LogisticsERP.API.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using QuestPDF.Infrastructure;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Threading.RateLimiting;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -29,18 +32,45 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
+// ── CORS ────────────────────────────────────────────────────
+// Allowed browser origins come from configuration so production hosts do not
+// need a code change. Development falls back to the local Next.js dev server.
+var allowedOrigins = builder.Configuration
+    .GetSection("CorsSettings:AllowedOrigins")
+    .Get<string[]>();
+if (allowedOrigins is null || allowedOrigins.Length == 0)
+{
+    allowedOrigins = new[] { "http://localhost:3000", "https://localhost:3000" };
+}
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend",
         policy =>
         {
-            policy.WithOrigins(
-                "http://localhost:3000",
-                "https://localhost:3000")
+            policy.WithOrigins(allowedOrigins)
                   .AllowAnyMethod()
                   .AllowAnyHeader();
         });
 });
+
+// ── Rate limiting ───────────────────────────────────────────
+// Applied to authentication endpoints to slow down credential stuffing and
+// password-reset abuse. Keyed per client IP address.
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("auth", context =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 10,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0,
+            }));
+});
+
 // ── JWT Authentication ──────────────────────────────────────
 var jwtSecret = builder.Configuration["JwtSettings:Secret"]
     ?? throw new InvalidOperationException("JwtSettings:Secret is not configured.");
@@ -66,7 +96,15 @@ builder.Services.AddAuthentication(options =>
         ClockSkew = TimeSpan.FromMinutes(1),
     };
 });
-builder.Services.AddAuthorization();
+
+// Secure by default: every endpoint requires an authenticated user unless it
+// is explicitly marked [AllowAnonymous] (login, register, password reset, ...).
+builder.Services.AddAuthorization(options =>
+{
+    options.FallbackPolicy = new AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .Build();
+});
 
 
 // Add services to the container.
@@ -85,7 +123,6 @@ builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddScoped<IReportService, ReportService>();
 builder.Services.AddScoped<IItemService, ItemService>();
 builder.Services.AddScoped<IItemPurchaseService, ItemPurchaseService>();
-builder.Services.AddScoped<ItemSaleService, ItemSaleService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
@@ -125,9 +162,11 @@ builder.Services.AddControllers()
       });
 builder.Services.AddDbContext<AppDbContext>
 (options => options.UseNpgsql(connectionString));
-AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
 var app = builder.Build();
+
+// Wire the server-side error log used by ServiceBaseFunctions.
+ErrorLog.Initialize(app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("LogisticsERP.ServiceErrors"));
 
 if (app.Environment.IsDevelopment())
 {
@@ -137,22 +176,23 @@ if (app.Environment.IsDevelopment())
         e.SwaggerEndpoint("/swagger/v1/swagger.json", "Logestics ERP API V1");
         e.RoutePrefix = string.Empty; // Set Swagger UI at the app's root
     });
-    app.MapOpenApi();
+    app.MapOpenApi().AllowAnonymous();
 }
 app.UseCors("AllowFrontend");
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
 
 app.MapControllers();
-// Apply any pending EF migrations automatically, then seed default roles + a
-// default Admin account so there's someone who can log in and approve the
-// first sign-ups. Change the DefaultAdmin password after first login.
-// Wrapped in try/catch + logging so a DB problem is visible in the console
-// instead of silently crashing the app before it starts listening.
 
-using (var scope = app.Services.CreateScope())
+// Applying migrations / seeding on every startup is convenient in development
+// but risky in production (multiple instances racing, surprise schema changes).
+// It is opt-in via Database:RunMigrationsOnStartup.
+var runMigrationsOnStartup = builder.Configuration.GetValue<bool>("Database:RunMigrationsOnStartup");
+if (runMigrationsOnStartup)
 {
+    using var scope = app.Services.CreateScope();
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     try
@@ -173,7 +213,6 @@ using (var scope = app.Services.CreateScope())
         logger.LogError(ex, "Startup migration/seeding failed. The API will still start, " +
             "but auth-related tables/data may be missing until this is fixed.");
     }
-
 }
-app.Run();
 
+app.Run();

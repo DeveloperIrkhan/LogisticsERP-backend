@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using LogisticsERP.API.Data;
 using LogisticsERP.API.DTOs.Roster;
 using LogisticsERP.API.enums;
@@ -36,7 +36,7 @@ namespace LogisticsERP.API.Services
                 _context = context;
             }
 
-            // ── CREATE ROSTER ─────────────────────────────────────
+            // â”€â”€ CREATE ROSTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<RosterResponseDto>> CreateRosterAsync(RosterCreateDto dto)
             {
                 try
@@ -54,11 +54,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<RosterResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<RosterResponseDto>(ex);
                 }
             }
 
-            // ── UPDATE ROSTER ─────────────────────────────────────
+            // â”€â”€ UPDATE ROSTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<RosterResponseDto>> UpdateRosterAsync(string id, RosterUpdateDto dto)
             {
                 try
@@ -79,11 +79,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<RosterResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<RosterResponseDto>(ex);
                 }
             }
 
-            // ── GET ROSTER BY ID ──────────────────────────────────
+            // â”€â”€ GET ROSTER BY ID â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<RosterResponseDto>> GetRosterByIdAsync(string id)
             {
                 try
@@ -99,11 +99,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<RosterResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<RosterResponseDto>(ex);
                 }
             }
 
-            // ── GET ALL ROSTERS ───────────────────────────────────
+            // â”€â”€ GET ALL ROSTERS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<List<RosterResponseDto>>> GetAllRostersAsync()
             {
                 try
@@ -114,11 +114,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<List<RosterResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<List<RosterResponseDto>>(ex);
                 }
             }
 
-            // ── DELETE ROSTER ─────────────────────────────────────
+            // â”€â”€ DELETE ROSTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<bool>> DeleteRosterAsync(string id)
             {
                 try
@@ -136,11 +136,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<bool>(ex);
                 }
             }
 
-            // ── PUBLISH ROSTER ────────────────────────────────────
+            // â”€â”€ PUBLISH ROSTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<RosterResponseDto>> PublishRosterAsync(string id)
             {
                 try
@@ -160,11 +160,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<RosterResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<RosterResponseDto>(ex);
                 }
             }
 
-            // ── APPROVE ROSTER ────────────────────────────────────
+            // â”€â”€ APPROVE ROSTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<RosterResponseDto>> ApproveRosterAsync(string id, string approvedBy)
             {
                 try
@@ -186,11 +186,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<RosterResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<RosterResponseDto>(ex);
                 }
             }
 
-            // ── CLOSE ROSTER ──────────────────────────────────────
+            // â”€â”€ CLOSE ROSTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<RosterResponseDto>> CloseRosterAsync(string id)
             {
                 try
@@ -207,11 +207,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<RosterResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<RosterResponseDto>(ex);
                 }
             }
 
-            // ── CREATE ENTRY ──────────────────────────────────────
+            // â”€â”€ CREATE ENTRY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<RosterEntryResponseDto>> CreateEntryAsync(RosterEntryCreateDto dto)
             {
                 try
@@ -244,11 +244,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<RosterEntryResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<RosterEntryResponseDto>(ex);
                 }
             }
 
-            // ── BULK CREATE ENTRIES ───────────────────────────────
+            // â”€â”€ BULK CREATE ENTRIES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<List<RosterEntryResponseDto>>> BulkCreateEntriesAsync(RosterBulkCreateDto dto)
             {
                 try
@@ -291,11 +291,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<List<RosterEntryResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<List<RosterEntryResponseDto>>(ex);
                 }
             }
 
-            // ── UPDATE ENTRY ──────────────────────────────────────
+            // â”€â”€ UPDATE ENTRY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<RosterEntryResponseDto>> UpdateEntryAsync(string id, RosterEntryUpdateDto dto)
             {
                 try
@@ -339,11 +339,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<RosterEntryResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<RosterEntryResponseDto>(ex);
                 }
             }
 
-            // ── DELETE ENTRY ──────────────────────────────────────
+            // â”€â”€ DELETE ENTRY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<bool>> DeleteEntryAsync(string id)
             {
                 try
@@ -361,11 +361,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<bool>(ex);
                 }
             }
 
-            // ── MARK IN PROGRESS ──────────────────────────────────
+            // â”€â”€ MARK IN PROGRESS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<RosterEntryResponseDto>> MarkAsInProgressAsync(string entryId)
             {
                 try
@@ -385,11 +385,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<RosterEntryResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<RosterEntryResponseDto>(ex);
                 }
             }
 
-            // ── MARK COMPLETED ────────────────────────────────────
+            // â”€â”€ MARK COMPLETED â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<RosterEntryResponseDto>> MarkAsCompletedAsync(string entryId, string dutyLogId)
             {
                 try
@@ -408,11 +408,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<RosterEntryResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<RosterEntryResponseDto>(ex);
                 }
             }
 
-            // ── MARK MISSED ───────────────────────────────────────
+            // â”€â”€ MARK MISSED â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<RosterEntryResponseDto>> MarkAsMissedAsync(string entryId)
             {
                 try
@@ -432,11 +432,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<RosterEntryResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<RosterEntryResponseDto>(ex);
                 }
             }
 
-            // ── CANCEL ENTRY ──────────────────────────────────────
+            // â”€â”€ CANCEL ENTRY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<RosterEntryResponseDto>> CancelEntryAsync(string entryId, string reason)
             {
                 try
@@ -458,11 +458,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<RosterEntryResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<RosterEntryResponseDto>(ex);
                 }
             }
 
-            // ── MONTHLY VIEW ──────────────────────────────────────
+            // â”€â”€ MONTHLY VIEW â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<MonthlyRosterViewDto>> GetMonthlyViewAsync(int month, int year)
             {
                 try
@@ -505,11 +505,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<MonthlyRosterViewDto>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<MonthlyRosterViewDto>(ex);
                 }
             }
 
-            // ── DAILY VIEW ────────────────────────────────────────
+            // â”€â”€ DAILY VIEW â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<DailyRosterViewDto>> GetDailyViewAsync(DateTime date)
             {
                 try
@@ -530,11 +530,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<DailyRosterViewDto>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<DailyRosterViewDto>(ex);
                 }
             }
 
-            // ── DRIVER ROSTER VIEW ────────────────────────────────
+            // â”€â”€ DRIVER ROSTER VIEW â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             public async Task<ApiResponse<DriverRosterViewDto>> GetDriverRosterViewAsync(string driverId, int month, int year)
             {
                 try
@@ -562,11 +562,11 @@ namespace LogisticsERP.API.Services
                 }
                 catch (Exception ex)
                 {
-                    return Fail<DriverRosterViewDto>(ex.InnerException?.Message ?? ex.Message);
+                    return Fail<DriverRosterViewDto>(ex);
                 }
             }
 
-            // ── HELPER ────────────────────────────────────────────
+            // â”€â”€ HELPER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             private RosterEntryResponseDto MapEntryResponse(DutyRosterEntry entry, Driver driver, Vehicle vehicle)
             {
                 var dto = _mapper.Map<RosterEntryResponseDto>(entry);

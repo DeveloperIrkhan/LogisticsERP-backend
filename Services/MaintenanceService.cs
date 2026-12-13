@@ -1,6 +1,7 @@
-﻿using AutoMapper;
+using AutoMapper;
 using LogisticsERP.API.Data;
 using LogisticsERP.API.DTOs.Maintenance;
+using LogisticsERP.API.Helpers;
 using LogisticsERP.API.interfaces;
 using LogisticsERP.API.Models;
 using System.Linq;
@@ -8,25 +9,13 @@ using static System.Net.Mime.MediaTypeNames;
 
 namespace LogisticsERP.API.Services
 {
-    public class MaintenanceService : IMaintenanceService
+    public class MaintenanceService : ServiceBaseFunctions, IMaintenanceService
     {
         private readonly IMaintenanceRepo _maintenanceRepo;
         private readonly IMapper _mapper;
         private readonly AppDbContext _context;
         private readonly IGenericRepo<MaintenanceRecord> _mainGenReop;
         private readonly IGenericRepo<Vehicle> _vehGenReop;
-
-
-        //Helpers function
-
-        private ApiResponse<T> Ok<T>(T data, string message) =>
-        new()
-        { Success = true, Message = message, Data = data };
-
-
-        private ApiResponse<T> Fail<T>(string message) =>
-        new()
-        { Success = false, Message = message, Data = default };
 
 
         public MaintenanceService(
@@ -62,7 +51,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<MaintenanceResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<MaintenanceResponseDto>(ex);
             }
         }
 
@@ -91,7 +80,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<MaintenanceResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<MaintenanceResponseDto>(ex);
             }
         }
 
@@ -106,7 +95,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<MaintenanceResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<MaintenanceResponseDto>(ex);
             }
 
         }
@@ -124,7 +113,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<bool>(ex);
             }
         }
 
@@ -139,7 +128,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<MaintenanceResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<MaintenanceResponseDto>>(ex);
             }
         }
 
@@ -156,7 +145,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<MaintenanceResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<MaintenanceResponseDto>>(ex);
             }
         }
 
@@ -170,7 +159,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<MaintenanceResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<MaintenanceResponseDto>>(ex);
             }
         }
 
@@ -194,7 +183,7 @@ namespace LogisticsERP.API.Services
 
             catch (Exception ex)
             {
-                return Fail<MaintenanceCostReportDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<MaintenanceCostReportDto>(ex);
             }
         }
 
@@ -213,7 +202,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<MaintenanceCostReportDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<MaintenanceCostReportDto>(ex);
             }
         }
 
@@ -231,7 +220,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<MaintenanceCostReportDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<MaintenanceCostReportDto>(ex);
             }
         }
 
@@ -247,7 +236,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<MaintenanceResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<MaintenanceResponseDto>>(ex);
             }
         }
     }

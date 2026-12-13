@@ -1,6 +1,7 @@
-﻿using LogisticsERP.API.DTOs.Item;
+using LogisticsERP.API.DTOs.Item;
 using LogisticsERP.API.enums;
 using LogisticsERP.API.interfaces;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LogisticsERP.API.Controllers
@@ -82,25 +83,28 @@ namespace LogisticsERP.API.Controllers
         }
 
         [HttpPut("approve/{id}")]
-        public async Task<IActionResult> Approve([FromRoute] string id, [FromQuery] string approvedBy)
+        public async Task<IActionResult> Approve([FromRoute] string id)
         {
-            if (string.IsNullOrEmpty(approvedBy)) return BadRequest("ApprovedBy is required.");
+            var approvedBy = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrWhiteSpace(approvedBy)) return Unauthorized("Invalid session.");
             var result = await _service.ApproveAsync(id, approvedBy);
             return result.Success ? Ok(result) : BadRequest(result);
         }
 
         [HttpPut("reject/{id}")]
-        public async Task<IActionResult> Reject([FromRoute] string id, [FromQuery] string approvedBy)
+        public async Task<IActionResult> Reject([FromRoute] string id)
         {
-            if (string.IsNullOrEmpty(approvedBy)) return BadRequest("ApprovedBy is required.");
+            var approvedBy = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrWhiteSpace(approvedBy)) return Unauthorized("Invalid session.");
             var result = await _service.RejectAsync(id, approvedBy);
             return result.Success ? Ok(result) : BadRequest(result);
         }
 
         [HttpPut("mark-paid/{id}")]
-        public async Task<IActionResult> MarkPaid([FromRoute] string id, [FromQuery] string approvedBy)
+        public async Task<IActionResult> MarkPaid([FromRoute] string id)
         {
-            if (string.IsNullOrEmpty(approvedBy)) return BadRequest("ApprovedBy is required.");
+            var approvedBy = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrWhiteSpace(approvedBy)) return Unauthorized("Invalid session.");
             var result = await _service.MarkPaidAsync(id, approvedBy);
             return result.Success ? Ok(result) : BadRequest(result);
         }

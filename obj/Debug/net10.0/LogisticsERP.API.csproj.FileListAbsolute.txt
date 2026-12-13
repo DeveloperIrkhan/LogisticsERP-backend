@@ -124,7 +124,6 @@ E:\WorkSpace\prcs Logistics  ERP\backend\LogisticsERP.API\obj\Debug\net10.0\ref\
 E:\WorkSpace\prcs Logistics  ERP\backend\LogisticsERP.API\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
 E:\WorkSpace\prcs Logistics  ERP\backend\LogisticsERP.API\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 E:\WorkSpace\prcs Logistics  ERP\backend\LogisticsERP.API\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
-E:\WorkSpace\prcs Logistics  ERP\backend\LogisticsERP.API\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 E:\WorkSpace\prcs Logistics  ERP\backend\LogisticsERP.API\obj\Debug\net10.0\LogisticsERP.API.sourcelink.json
 E:\WorkSpace\prcs Logistics  ERP\backend\LogisticsERP.API\bin\Debug\net10.0\Microsoft.IdentityModel.Abstractions.dll
 E:\WorkSpace\prcs Logistics  ERP\backend\LogisticsERP.API\bin\Debug\net10.0\Microsoft.IdentityModel.JsonWebTokens.dll

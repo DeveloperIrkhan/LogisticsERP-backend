@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using LogisticsERP.API.Data;
 using LogisticsERP.API.DTOs.Item;
 using LogisticsERP.API.enums;
@@ -55,7 +55,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ItemPurchaseResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ItemPurchaseResponseDto>(ex);
             }
         }
 
@@ -70,6 +70,11 @@ namespace LogisticsERP.API.Services
                 if ((dto.Quantity.HasValue || dto.UnitPrice.HasValue) && purchase.Status != ItemTransactionStatus.Pending)
                     return Fail<ItemPurchaseResponseDto>("Quantity/price can only be edited while the purchase is still Pending.");
 
+                if (dto.Quantity.HasValue && dto.Quantity.Value <= 0)
+                    return Fail<ItemPurchaseResponseDto>("Quantity must be greater than zero.");
+                if (dto.UnitPrice.HasValue && dto.UnitPrice.Value < 0)
+                    return Fail<ItemPurchaseResponseDto>("Unit price cannot be negative.");
+
                 if (dto.Quantity.HasValue) purchase.Quantity = dto.Quantity.Value;
                 if (dto.UnitPrice.HasValue) purchase.UnitPrice = dto.UnitPrice.Value;
                 if (dto.Quantity.HasValue || dto.UnitPrice.HasValue)
@@ -81,8 +86,8 @@ namespace LogisticsERP.API.Services
                 if (dto.PaymentMode.HasValue) purchase.PaymentMode = dto.PaymentMode.Value;
                 if (dto.VehicleId != null) purchase.VehicleId = dto.VehicleId;
                 if (dto.Notes != null) purchase.Notes = dto.Notes;
-                if (dto.ApprovedBy != null) purchase.ApprovedBy = dto.ApprovedBy;
-                if (dto.Status.HasValue) purchase.Status = dto.Status.Value;
+                // Status and approver are intentionally not editable here; they are
+                // controlled exclusively through the approve / reject / mark-paid endpoints.
 
                 await _genericRepo.Update(purchase);
                 await _context.SaveChangesAsync();
@@ -92,7 +97,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ItemPurchaseResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ItemPurchaseResponseDto>(ex);
             }
         }
 
@@ -108,7 +113,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ItemPurchaseResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ItemPurchaseResponseDto>(ex);
             }
         }
 
@@ -125,7 +130,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ItemPurchaseResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ItemPurchaseResponseDto>>(ex);
             }
         }
 
@@ -150,7 +155,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<bool>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<bool>(ex);
             }
         }
 
@@ -164,7 +169,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ItemPurchaseResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ItemPurchaseResponseDto>>(ex);
             }
         }
 
@@ -178,7 +183,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ItemPurchaseResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ItemPurchaseResponseDto>>(ex);
             }
         }
 
@@ -192,7 +197,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ItemPurchaseResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ItemPurchaseResponseDto>>(ex);
             }
         }
 
@@ -209,7 +214,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<List<ItemPurchaseResponseDto>>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<List<ItemPurchaseResponseDto>>(ex);
             }
         }
 
@@ -223,6 +228,8 @@ namespace LogisticsERP.API.Services
 
                 if (purchase.Status == ItemTransactionStatus.Approved || purchase.Status == ItemTransactionStatus.Paid)
                     return Fail<ItemPurchaseResponseDto>("Purchase is already approved.");
+                if (purchase.Status == ItemTransactionStatus.Rejected)
+                    return Fail<ItemPurchaseResponseDto>("A rejected purchase cannot be approved.");
 
                 var item = await _context.Items.FindAsync(purchase.ItemId);
                 if (item == null)
@@ -240,7 +247,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ItemPurchaseResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ItemPurchaseResponseDto>(ex);
             }
         }
 
@@ -273,7 +280,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ItemPurchaseResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ItemPurchaseResponseDto>(ex);
             }
         }
 
@@ -299,7 +306,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ItemPurchaseResponseDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ItemPurchaseResponseDto>(ex);
             }
         }
 
@@ -322,11 +329,11 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ItemPurchaseMonthlyReportDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ItemPurchaseMonthlyReportDto>(ex);
             }
         }
 
-        // ── Helpers ─────────────────────────────────────────────
+        // â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         private async Task<ItemPurchaseResponseDto?> LoadResponseAsync(string id)
         {
             var purchase = await _context.ItemPurchases

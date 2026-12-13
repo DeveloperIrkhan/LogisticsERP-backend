@@ -4,6 +4,7 @@ using LogisticsERP.API.Helpers;
 using LogisticsERP.API.interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using System.Security.Claims;
 
 namespace LogisticsERP.API.Controllers
@@ -24,6 +25,7 @@ namespace LogisticsERP.API.Controllers
 
         [HttpPost("register")]
         [AllowAnonymous]
+        [EnableRateLimiting("auth")]
         public async Task<IActionResult> Register([FromForm] RegisterDto dto)
         {
             string avator = "";
@@ -40,6 +42,7 @@ namespace LogisticsERP.API.Controllers
 
         [HttpPost("login")]
         [AllowAnonymous]
+        [EnableRateLimiting("auth")]
         public async Task<IActionResult> Login([FromBody] LoginDto dto)
         {
             if (dto == null) return BadRequest("Login data is required.");
@@ -49,6 +52,7 @@ namespace LogisticsERP.API.Controllers
 
         [HttpPost("refresh-token")]
         [AllowAnonymous]
+        [EnableRateLimiting("auth")]
         public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenRequestDto dto)
         {
             if (dto == null || string.IsNullOrWhiteSpace(dto.RefreshToken))
@@ -69,6 +73,7 @@ namespace LogisticsERP.API.Controllers
 
         [HttpPost("forgot-password")]
         [AllowAnonymous]
+        [EnableRateLimiting("auth")]
         public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordDto dto)
         {
             if (dto == null) return BadRequest("Email is required.");
@@ -78,6 +83,7 @@ namespace LogisticsERP.API.Controllers
 
         [HttpPost("reset-password")]
         [AllowAnonymous]
+        [EnableRateLimiting("auth")]
         public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordDto dto)
         {
             if (dto == null) return BadRequest("Reset data is required.");

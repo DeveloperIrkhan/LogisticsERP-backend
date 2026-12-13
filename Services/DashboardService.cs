@@ -1,4 +1,4 @@
-﻿using LogisticsERP.API.Data;
+using LogisticsERP.API.Data;
 using LogisticsERP.API.DTOs.LogisticsERP.API.DTOs.Dashboard;
 using LogisticsERP.API.enums;
 using LogisticsERP.API.Helpers;
@@ -36,7 +36,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<DashboardSummaryDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<DashboardSummaryDto>(ex);
             }
         }
 
@@ -66,7 +66,7 @@ namespace LogisticsERP.API.Services
             }
             catch(Exception ex)
             {
-                return Fail<VehicleStatsDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<VehicleStatsDto>(ex);
             }
         }
 
@@ -91,7 +91,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<DriverStatsDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<DriverStatsDto>(ex);
             }
         }
 
@@ -129,7 +129,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<MaintenanceAnalyticsDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<MaintenanceAnalyticsDto>(ex);
             }
         }
 
@@ -164,7 +164,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<ExpenseAnalyticsDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<ExpenseAnalyticsDto>(ex);
             }
         }
 
@@ -190,8 +190,8 @@ namespace LogisticsERP.API.Services
                 var driverAlerts = new DriverExpiryAlertsDto();
                 foreach (var driver in drivers)
                 {
-                    DriverExpiryItem(driverAlerts, driver.DriverId, driver.FullName, driver.MobileNumber, "License Expiry", driver.DateOfJoining,driver.LicenseExpiry, today, in60Days, in30Days);
-                    DriverExpiryItem(driverAlerts, driver.DriverId, driver.FullName, driver.MobileNumber, "cnic Expiry", driver.DateOfJoining,driver.CnicExpiry, today, in60Days, in30Days);
+                    DriverExpiryItem(driverAlerts, driver.DriverId, driver.FullName, driver.MobileNumber, "License Expiry", driver.DateOfJoining,driver.LicenseExpiry, today, in30Days, in60Days);
+                    DriverExpiryItem(driverAlerts, driver.DriverId, driver.FullName, driver.MobileNumber, "cnic Expiry", driver.DateOfJoining,driver.CnicExpiry, today, in30Days, in60Days);
                 }
                 var result = new ExpiryAlertsResponseDto
                 {
@@ -202,7 +202,7 @@ namespace LogisticsERP.API.Services
             }
             catch(Exception exp)
             {
-                return Fail<ExpiryAlertsResponseDto>(exp.InnerException?.Message ?? exp.Message);
+                return Fail<ExpiryAlertsResponseDto>(exp);
             }
         }
 
@@ -237,7 +237,7 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                return Fail<FuelAnalyticsDto>(ex.InnerException?.Message ?? ex.Message);
+                return Fail<FuelAnalyticsDto>(ex);
             }
         }
 

@@ -20,7 +20,7 @@ namespace LogisticsERP.API.Models
         public string FromLocation { get; set; } = string.Empty;
         public string ToLocation { get; set; } = string.Empty;
         public DateTime DateOut { get; set; }
-        public DateTime DateIn { get; set; }
+        public DateTime? DateIn { get; set; }
         public string Donor { get; set; } = string.Empty;
         public decimal? KillometerOut { get; set; }
         public decimal? KillometerIn { get; set; }
@@ -30,7 +30,7 @@ namespace LogisticsERP.API.Models
         public string? Remarks { get; set; } // any notes about the duty
         public decimal? TotalKm { get; set; }
         public string? CancellationReason { get; set; }
-        public DateTime? CancelledAt { get; set; } = DateTime.UtcNow;
+        public DateTime? CancelledAt { get; set; }
         public string? ApprovedBy { get; set; }
         [ForeignKey("UserId")]
         public User? ApprovedByUser { get; set; }

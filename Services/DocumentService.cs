@@ -1,7 +1,8 @@
-﻿using AutoMapper;
+using AutoMapper;
 using LogisticsERP.API.Data;
 using LogisticsERP.API.DTOs.Documents;
 using LogisticsERP.API.DTOs.Drivers;
+using LogisticsERP.API.Helpers;
 using LogisticsERP.API.interfaces;
 using LogisticsERP.API.Models;
 using System.Reflection.Metadata;
@@ -36,11 +37,11 @@ namespace LogisticsERP.API.Services
 
         public async Task<List<DocumentResponseDto>> InsertDocuments(List<DocumentCreateDto> documentCreateDto)
         {
+            if (documentCreateDto == null || documentCreateDto.Count == 0)
+                throw new ArgumentException("Documents should not be empty!");
+
             try
             {
-                if (documentCreateDto == null || documentCreateDto.Count == 0)
-                    throw new Exception("Documents should not be empty!");
-
                 var newDocuments = _mapper.Map<List<VehicleDocuments>>(documentCreateDto);
 
                 await _docRepo.AddRangeAsync(newDocuments);
@@ -51,7 +52,8 @@ namespace LogisticsERP.API.Services
             }
             catch (Exception ex)
             {
-                throw new Exception(ex.InnerException?.Message ?? ex.Message);
+                ErrorLog.Log(ex, nameof(InsertDocuments));
+                throw new InvalidOperationException("Failed to save the uploaded documents. Please try again.");
             }
 
         }
